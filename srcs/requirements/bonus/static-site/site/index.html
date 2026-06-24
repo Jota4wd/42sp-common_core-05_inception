@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inception - Infraestrutura Docker multi-container para WordPress, NGINX e MariaDB. Projeto 42 São Paulo.">
+    <title>Inception — Projeto 42 São Paulo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="badge">🐳 Docker Infrastructure</div>
+            <h1>Inception</h1>
+            <p class="hero-subtitle">Uma infraestrutura multi-container orquestrada com Docker Compose</p>
+            <p class="hero-description">
+                WordPress • NGINX • MariaDB • Redis • Adminer • FTP • Dozzle
+            </p>
+            <div class="hero-actions">
+                <a href="#architecture" class="btn btn-primary">Explorar Arquitetura</a>
+                <a href="#docs" class="btn btn-secondary">Documentação</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Sobre</span>
+                <h2>O que é o Inception?</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">🎯</div>
+                    <h3>Objetivo</h3>
+                    <p>Criar uma infraestrutura completa usando Docker e Docker Compose, com cada serviço rodando em seu próprio container isolado.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🔒</div>
+                    <h3>Segurança</h3>
+                    <p>Comunicação TLS 1.2/1.3, rede isolada, sem senhas hardcoded, credenciais gerenciadas via variáveis de ambiente.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">💾</div>
+                    <h3>Persistência</h3>
+                    <p>Dados do banco e arquivos WordPress armazenados em volumes persistentes que sobrevivem a reinicializações.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🔄</div>
+                    <h3>Resiliência</h3>
+                    <p>Containers com restart automático. Se um serviço cair, o Docker garante que ele volte automaticamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="section section-dark" id="architecture">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Arquitetura</span>
+                <h2>Como tudo se conecta</h2>
+            </div>
+            <div class="architecture-diagram">
+                <div class="arch-row arch-row-top">
+                    <div class="arch-node arch-client">
+                        <div class="arch-node-icon">🌐</div>
+                        <div class="arch-node-label">Cliente HTTPS</div>
+                        <div class="arch-node-port">:443</div>
+                    </div>
+                </div>
+                <div class="arch-connector arch-connector-down">
+                    <div class="arch-arrow">▼</div>
+                    <span class="arch-protocol">TLS 1.2/1.3</span>
+                </div>
+                <div class="arch-row">
+                    <div class="arch-node arch-nginx">
+                        <div class="arch-node-icon">⚡</div>
+                        <div class="arch-node-label">NGINX</div>
+                        <div class="arch-node-detail">Reverse Proxy + SSL</div>
+                        <div class="arch-node-port">:443</div>
+                    </div>
+                </div>
+                <div class="arch-connectors-multi">
+                    <div class="arch-connector-branch">
+                        <div class="arch-arrow">▼</div>
+                        <span class="arch-protocol">FastCGI</span>
+                    </div>
+                    <div class="arch-connector-branch">
+                        <div class="arch-arrow">▼</div>
+                        <span class="arch-protocol">Proxy</span>
+                    </div>
+                    <div class="arch-connector-branch">
+                        <div class="arch-arrow">▼</div>
+                        <span class="arch-protocol">Proxy</span>
+                    </div>
+                </div>
+                <div class="arch-row arch-row-services">
+                    <div class="arch-node arch-wordpress">
+                        <div class="arch-node-icon">📝</div>
+                        <div class="arch-node-label">WordPress</div>
+                        <div class="arch-node-detail">PHP-FPM 8.2</div>
+                        <div class="arch-node-port">:9000</div>
+                    </div>
+                    <div class="arch-node arch-adminer">
+                        <div class="arch-node-icon">🗄️</div>
+                        <div class="arch-node-label">Adminer</div>
+                        <div class="arch-node-detail">DB Manager</div>
+                        <div class="arch-node-port">:8080</div>
+                    </div>
+                    <div class="arch-node arch-static">
+                        <div class="arch-node-icon">📄</div>
+                        <div class="arch-node-label">Static Site</div>
+                        <div class="arch-node-detail">Python HTTP</div>
+                        <div class="arch-node-port">:8081</div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-icon">👀</div>
+                        <div class="arch-node-label">Dozzle</div>
+                        <div class="arch-node-detail">Log Viewer</div>
+                        <div class="arch-node-port">:8082</div>
+                    </div>
+                </div>
+                <div class="arch-connectors-multi">
+                    <div class="arch-connector-branch">
+                        <div class="arch-arrow">▼</div>
+                        <span class="arch-protocol">TCP :3306</span>
+                    </div>
+                    <div class="arch-connector-branch">
+                        <div class="arch-arrow">▼</div>
+                        <span class="arch-protocol">TCP :6379</span>
+                    </div>
+                </div>
+                <div class="arch-row arch-row-data">
+                    <div class="arch-node arch-mariadb">
+                        <div class="arch-node-icon">🐬</div>
+                        <div class="arch-node-label">MariaDB</div>
+                        <div class="arch-node-detail">Banco de Dados</div>
+                        <div class="arch-node-port">:3306</div>
+                    </div>
+                    <div class="arch-node arch-redis">
+                        <div class="arch-node-icon">🔴</div>
+                        <div class="arch-node-label">Redis</div>
+                        <div class="arch-node-detail">Object Cache</div>
+                        <div class="arch-node-port">:6379</div>
+                    </div>
+                    <div class="arch-node arch-ftp">
+                        <div class="arch-node-icon">📁</div>
+                        <div class="arch-node-label">FTP</div>
+                        <div class="arch-node-detail">vsftpd</div>
+                        <div class="arch-node-port">:21</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Network info -->
+            <div class="network-info">
+                <div class="network-badge">
+                    <span class="network-dot"></span>
+                    Rede Docker: <code>inception</code> (bridge isolada)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Serviços</span>
+                <h2>Stack Completa</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-service="mandatory">
+                    <div class="service-header">
+                        <span class="service-icon">⚡</span>
+                        <span class="service-badge mandatory">Obrigatório</span>
+                    </div>
+                    <h3>NGINX</h3>
+                    <p>Reverse proxy com terminação TLS. Única porta exposta (443). Roteia requests para WordPress, Adminer e site estático.</p>
+                    <div class="service-tech">
+                        <span>Debian Bookworm</span>
+                        <span>OpenSSL</span>
+                        <span>TLSv1.2/1.3</span>
+                    </div>
+                </div>
+                <div class="service-card" data-service="mandatory">
+                    <div class="service-header">
+                        <span class="service-icon">📝</span>
+                        <span class="service-badge mandatory">Obrigatório</span>
+                    </div>
+                    <h3>WordPress</h3>
+                    <p>CMS completo rodando com PHP-FPM 8.2 em TCP. Instalação automatizada via WP-CLI com dois usuários pré-configurados.</p>
+                    <div class="service-tech">
+                        <span>PHP-FPM 8.2</span>
+                        <span>WP-CLI</span>
+                        <span>FastCGI</span>
+                    </div>
+                </div>
+                <div class="service-card" data-service="mandatory">
+                    <div class="service-header">
+                        <span class="service-icon">🐬</span>
+                        <span class="service-badge mandatory">Obrigatório</span>
+                    </div>
+                    <h3>MariaDB</h3>
+                    <p>Banco de dados relacional. Inicializado via bootstrap script com hardening de segurança (sem root remoto, sem anônimos).</p>
+                    <div class="service-tech">
+                        <span>InnoDB</span>
+                        <span>UTF-8</span>
+                        <span>Bootstrap</span>
+                    </div>
+                </div>
+                <div class="service-card" data-service="bonus">
+                    <div class="service-header">
+                        <span class="service-icon">🔴</span>
+                        <span class="service-badge bonus">Bônus</span>
+                    </div>
+                    <h3>Redis Cache</h3>
+                    <p>Cache de objetos para WordPress. Reduz queries ao banco, melhora tempo de resposta. Policy LRU com limite de 128MB.</p>
+                    <div class="service-tech">
+                        <span>Redis Server</span>
+                        <span>LRU Policy</span>
+                        <span>128MB</span>
+                    </div>
+                </div>
+                <div class="service-card" data-service="bonus">
+                    <div class="service-header">
+                        <span class="service-icon">🗄️</span>
+                        <span class="service-badge bonus">Bônus</span>
+                    </div>
+                    <h3>Adminer</h3>
+                    <p>Interface web leve para gerenciamento do banco MariaDB. Apenas um arquivo PHP servido pelo built-in server do PHP.</p>
+                    <div class="service-tech">
+                        <span>PHP CLI</span>
+                        <span>Single File</span>
+                        <span>Web UI</span>
+                    </div>
+                </div>
+                <div class="service-card" data-service="bonus">
+                    <div class="service-header">
+                        <span class="service-icon">👀</span>
+                        <span class="service-badge bonus">Bônus</span>
+                    </div>
+                    <h3>Dozzle</h3>
+                    <p>Visualizador de logs em tempo real. Lê os logs diretamente do socket do Docker e apresenta em uma interface web leve.</p>
+                    <div class="service-tech">
+                        <span>Go</span>
+                        <span>Docker Socket</span>
+                        <span>Web UI</span>
+                    </div>
+                </div>
+                <div class="service-card" data-service="bonus">
+                    <div class="service-header">
+                        <span class="service-icon">📁</span>
+                        <span class="service-badge bonus">Bônus</span>
+                    </div>
+                    <h3>FTP Server</h3>
+                    <p>Acesso FTP direto aos arquivos do WordPress. Facilita upload e gestão de temas, plugins e media via qualquer cliente FTP.</p>
+                    <div class="service-tech">
+                        <span>vsftpd</span>
+                        <span>Passive Mode</span>
+                        <span>Chroot</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section class="section section-dark" id="docs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Documentação</span>
+                <h2>Guias & Referências</h2>
+            </div>
+            <div class="docs-grid">
+                <div class="doc-card doc-card-user">
+                    <div class="doc-icon">📖</div>
+                    <div class="doc-content">
+                        <h3>User Documentation</h3>
+                        <p>Guia completo para instalação, configuração e uso diário do projeto. Inclui pré-requisitos, comandos do Makefile e solução de problemas.</p>
+                        <div class="doc-link">
+                            📄 Leia USER_DOC.md na raiz do repositório
+                        </div>
+                    </div>
+                </div>
+                <div class="doc-card doc-card-dev">
+                    <div class="doc-icon">🛠️</div>
+                    <div class="doc-content">
+                        <h3>Developer Documentation</h3>
+                        <p>Documentação técnica da arquitetura, fluxos de comunicação, decisões de design, variáveis de ambiente e guia de debugging.</p>
+                        <div class="doc-link">
+                            📄 Leia DEV_DOC.md na raiz do repositório
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="section" id="tech">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Tecnologias</span>
+                <h2>Decisões Técnicas</h2>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-question">Por que Debian Bookworm?</div>
+                    <div class="tech-answer">O subject exige a <strong>penúltima versão estável</strong>. Bookworm (12) é a penúltima, Trixie (13) a atual.</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-question">Por que PHP-FPM em TCP?</div>
+                    <div class="tech-answer">Unix sockets só funcionam no mesmo filesystem. Como NGINX e WordPress estão em containers diferentes, usamos TCP na porta 9000.</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-question">Por que --bootstrap no MariaDB?</div>
+                    <div class="tech-answer">O <code>mysqld --bootstrap</code> permite executar SQL de inicialização sem iniciar o servidor completo. Mais seguro e determinístico.</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-question">Por que Redis LRU?</div>
+                    <div class="tech-answer">A política <code>allkeys-lru</code> remove automaticamente as chaves menos usadas quando a memória atinge o limite, evitando overflow.</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-question">Por que Python para o site estático?</div>
+                    <div class="tech-answer">O bônus exige uma linguagem diferente de PHP. O <code>python3 -m http.server</code> é simples, eficiente e já vem no Debian.</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-question">Por que vsftpd?</div>
+                    <div class="tech-answer">O vsftpd (Very Secure FTP Daemon) é o servidor FTP mais seguro e leve para Linux, com suporte nativo a chroot e passive mode.</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-question">Por que Dozzle?</div>
+                    <div class="tech-answer">Permite monitorar os logs de todos os containers de forma centralizada pelo navegador, sem precisar rodar comandos no terminal.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">🐳</span>
+                    <span>Inception — 42 São Paulo</span>
+                </div>
+                <div class="footer-info">
+                    <span>jose-cad</span>
+                    <span class="footer-separator">•</span>
+                    <span>2026</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
